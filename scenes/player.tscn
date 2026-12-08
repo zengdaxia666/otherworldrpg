@@ -1,0 +1,52 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/player.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/hero_sheet_blocky_v2.png" id="2_hero"]
+[ext_resource type="Texture2D" path="res://assets/sword.png" id="3_sword"]
+
+[sub_resource type="CapsuleShape2D" id="Capsule_player"]
+radius = 11.0
+height = 28.0
+
+[sub_resource type="RectangleShape2D" id="Rectangle_attack"]
+size = Vector2(76, 44)
+
+[node name="Player" type="CharacterBody2D"]
+collision_layer = 1
+collision_mask = 3
+script = ExtResource("1_script")
+
+[node name="HeroSprite" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("2_hero")
+hframes = 3
+vframes = 4
+frame = 1
+scale = Vector2(0.2, 0.2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 10)
+shape = SubResource("Capsule_player")
+
+[node name="SwordPivot" type="Node2D" parent="."]
+
+[node name="Sword" type="Sprite2D" parent="SwordPivot"]
+texture_filter = 1
+position = Vector2(42, 0)
+rotation = 1.5708
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("3_sword")
+
+[node name="AttackArea" type="Area2D" parent="SwordPivot"]
+position = Vector2(38, 0)
+collision_layer = 0
+collision_mask = 2
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SwordPivot/AttackArea"]
+shape = SubResource("Rectangle_attack")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+enabled = false
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0

@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "collection": "emberstone-top-down-dungeon-v02",
+  "art_direction_brief": "docs/top-down-dungeon-art-direction-v02.md",
+  "technical_frame": {
+    "engine": "Godot 4.7",
+    "camera": "orthographic top-down",
+    "viewport": "960x540",
+    "base_tile": "32x32",
+    "large_module": "64x64",
+    "filtering": "nearest"
+  },
+  "preserved_assets": [
+    "assets/hero_sheet_blocky_v2.png",
+    "assets/enemy_slime_v1.png",
+    "assets/enemy_goblin_elite_v1.png",
+    "assets/side_scroller/ui/icons_32/"
+  ],
+  "assets": [
+    {
+      "id": "td-dungeon-room-v02",
+      "role": "approved top-down dungeon room target",
+      "path": "assets/top_down_dungeon/style_target/td_dungeon_room_960x540_v02.png",
+      "source_path": "assets/top_down_dungeon/style_target/td_dungeon_room_source_v02.png",
+      "status": "approved-style-target",
+      "technical": {"dimensions": "960x540", "alpha": false},
+      "verification": {"native_scale_reviewed": true, "in_engine_reviewed": false, "technical_checks_passed": true}
+    },
+    {
+      "id": "td-dungeon-modules-32-v02",
+      "role": "floor and compact top-down dungeon modules",
+      "path": "assets/top_down_dungeon/tiles/td_dungeon_modules_32_atlas_v02.png",
+      "individual_files": "assets/top_down_dungeon/tiles/modules_32_v02/",
+      "status": "normalized-and-technically-validated",
+      "technical": {"count": 30, "dimensions": "32x32", "atlas": "192x160", "max_colors": 34},
+      "verification": {"native_scale_reviewed": true, "repeat_test": "assets/top_down_dungeon/preview/td_floor_repeat_3x3_v02.png", "in_engine_reviewed": false, "technical_checks_passed": true}
+    },
+    {
+      "id": "td-dungeon-modules-64-v02",
+      "role": "walls, doors, pillars, traps and props",
+      "path": "assets/top_down_dungeon/tiles/td_dungeon_modules_64_atlas_v02.png",
+      "individual_files": "assets/top_down_dungeon/tiles/modules_64_v02/",
+      "status": "normalized-and-technically-validated",
+      "technical": {"count": 30, "dimensions": "64x64", "atlas": "384x320", "alpha": true},
+      "verification": {"native_scale_reviewed": true, "in_engine_reviewed": false, "technical_checks_passed": true}
+    },
+    {
+      "id": "td-dungeon-gameplay-preview-v02",
+      "role": "native-scale cohesion preview using preserved hero, enemies and UI",
+      "path": "assets/top_down_dungeon/preview/td_dungeon_gameplay_preview_960x540_v02.png",
+      "status": "reviewed-preview-only",
+      "technical": {"dimensions": "960x540", "alpha": true}
+    }
+  ],
+  "source": {
+    "kind": "generated-draft-then-normalized",
+    "tool": "OpenAI built-in image generation",
+    "created_at": "2026-10-04",
+    "license": "generated-media; review platform terms",
+    "prompt_record": "docs/top-down-dungeon-generation-prompts-v02.md",
+    "normalization": "Pillow nearest-neighbor scaling, alpha thresholding, palette reduction and deterministic slicing"
+  }
+}

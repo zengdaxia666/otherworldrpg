@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "art_direction_brief": "docs/side-scroller-art-direction.md",
+  "collection": "ember-cavern-side-scroller",
+  "technical_frame": {
+    "engine": "Godot 4.7",
+    "viewport": "960x540",
+    "tile_size": "32x32",
+    "filtering": "nearest",
+    "character_anchor": "bottom-center"
+  },
+  "assets": [
+    {
+      "id": "ss-style-target-v01",
+      "role": "representative gameplay style target",
+      "path": "assets/side_scroller/style_target/ss_style_target_native_960x540_v01.png",
+      "source_path": "assets/side_scroller/style_target/ss_style_target_v01.png",
+      "status": "approved-style-target",
+      "technical": {"dimensions": "960x540", "alpha": false, "frames": 1},
+      "source": {"kind": "generated", "url_or_tool": "OpenAI built-in image generation", "created_at": "2026-10-04", "license": "generated-media; review platform terms", "prompt_or_source_record": "docs/side-scroller-generation-prompts.md"},
+      "verification": {"native_scale_reviewed": true, "in_engine_reviewed": false, "technical_checks_passed": true, "approved_by": "delegated art-direction decision"}
+    },
+    {
+      "id": "ss-player-family",
+      "role": "player idle/run/jump/fall/attack/hurt/death",
+      "path": "assets/side_scroller/player/ss_player_animation_source_v01.png",
+      "status": "source-draft-needs-frame-cleanup",
+      "technical": {"dimensions": "1586x992 source sheet; target 64x64 per frame", "alpha": true, "anchor": "bottom-center", "filtering": "nearest"},
+      "source": {"kind": "generated-draft-then-normalized", "url_or_tool": "OpenAI built-in image generation", "created_at": "2026-10-04", "license": "generated-media; review platform terms"}
+    },
+    {
+      "id": "ss-enemy-slime-family",
+      "role": "basic bouncing melee enemy",
+      "path": "assets/side_scroller/enemies/ss_enemies_animation_source_v01.png",
+      "status": "source-draft-needs-frame-cleanup",
+      "technical": {"dimensions": "64x64 per frame", "alpha": true, "anchor": "bottom-center", "filtering": "nearest"},
+      "source": {"kind": "generated-draft-then-normalized", "url_or_tool": "OpenAI built-in image generation", "created_at": "2026-10-04", "license": "generated-media; review platform terms"}
+    },
+    {
+      "id": "ss-enemy-goblin-family",
+      "role": "advanced armed melee enemy",
+      "path": "assets/side_scroller/enemies/ss_enemies_animation_source_v01.png",
+      "status": "source-draft-needs-frame-cleanup",
+      "technical": {"dimensions": "64x64 or 96x96 per frame", "alpha": true, "anchor": "bottom-center", "filtering": "nearest"},
+      "source": {"kind": "generated-draft-then-normalized", "url_or_tool": "OpenAI built-in image generation", "created_at": "2026-10-04", "license": "generated-media; review platform terms"}
+    },
+    {
+      "id": "ss-dungeon-tiles-v01",
+      "role": "stone floor, wall, platform, corner and decoration tiles",
+      "path": "assets/side_scroller/tiles/ss_dungeon_modules_32_atlas_v01.png",
+      "source_path": "assets/side_scroller/tiles/ss_dungeon_tiles_source_v01.png",
+      "individual_files": "assets/side_scroller/tiles/modules_32/",
+      "status": "normalized-and-technically-validated",
+      "technical": {"dimensions": "24 modules, 32x32 each, 192x128 atlas", "alpha": true, "anchor": "top-left", "filtering": "nearest", "max_colors_per_module": 25},
+      "source": {"kind": "generated-draft-then-normalized", "url_or_tool": "OpenAI built-in image generation", "created_at": "2026-10-04", "license": "generated-media; review platform terms"}
+    },
+    {
+      "id": "ss-ui-icons-v01",
+      "role": "heart, coin, bag, experience, material and door icons",
+      "path": "assets/side_scroller/ui/ss_ui_icons_32_atlas_v01.png",
+      "source_path": "assets/side_scroller/ui/ss_ui_icons_source_v01.png",
+      "individual_files": "assets/side_scroller/ui/icons_32/",
+      "status": "normalized-and-technically-validated",
+      "technical": {"dimensions": "6 icons, 32x32 each, 96x64 atlas", "alpha": true, "anchor": "center", "filtering": "nearest", "max_colors_per_icon": 24},
+      "source": {"kind": "generated-draft-then-normalized", "url_or_tool": "OpenAI built-in image generation", "created_at": "2026-10-04", "license": "generated-media; review platform terms"}
+    }
+  ]
+}

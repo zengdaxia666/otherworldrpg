@@ -1,0 +1,320 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
+[ext_resource type="Texture2D" path="res://assets/top_down_dungeon/style_target/td_dungeon_room_960x540_v02.png" id="3_dungeon"]
+[ext_resource type="Texture2D" path="res://assets/side_scroller/ui/icons_32/ss_ui_backpack_32_v01.png" id="4_backpack"]
+[ext_resource type="Texture2D" path="res://assets/side_scroller/ui/icons_32/ss_ui_heart_32_v01.png" id="5_heart"]
+[ext_resource type="Texture2D" path="res://assets/side_scroller/ui/icons_32/ss_ui_coin_32_v01.png" id="6_coin"]
+
+[sub_resource type="RectangleShape2D" id="Wall_horizontal"]
+size = Vector2(936, 28)
+
+[sub_resource type="RectangleShape2D" id="Wall_vertical"]
+size = Vector2(28, 516)
+
+[sub_resource type="RectangleShape2D" id="Pillar_shape"]
+size = Vector2(78, 70)
+
+[sub_resource type="StyleBoxFlat" id="Panel_dark"]
+bg_color = Color(0.055, 0.067, 0.09, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.48, 0.4, 0.22, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="StyleBoxFlat" id="Panel_message"]
+bg_color = Color(0.075, 0.045, 0.025, 0.96)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.76, 0.48, 0.18, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="Button_style"]
+bg_color = Color(0.58, 0.32, 0.12, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="Experience_background"]
+bg_color = Color(0.035, 0.07, 0.055, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.24, 0.42, 0.3, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="StyleBoxFlat" id="Experience_fill"]
+bg_color = Color(0.18, 0.78, 0.32, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_main")
+
+[node name="Ground" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 960, 0, 960, 540, 0, 540)
+color = Color(0.025, 0.025, 0.03, 1)
+
+[node name="DungeonBackground" type="TextureRect" parent="."]
+offset_right = 960.0
+offset_bottom = 540.0
+texture_filter = 1
+texture = ExtResource("3_dungeon")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="FloorPattern" type="Polygon2D" parent="."]
+visible = false
+polygon = PackedVector2Array(35, 88, 925, 88, 925, 452, 35, 452)
+color = Color(0.18, 0.23, 0.28, 1)
+
+[node name="CenterCarpet" type="Polygon2D" parent="."]
+visible = false
+polygon = PackedVector2Array(315, 88, 645, 88, 645, 452, 315, 452)
+color = Color(0.24, 0.17, 0.2, 1)
+
+[node name="Walls" type="Node2D" parent="."]
+visible = false
+
+[node name="Top" type="StaticBody2D" parent="Walls"]
+position = Vector2(480, 74)
+collision_layer = 1
+[node name="Visual" type="Polygon2D" parent="Walls/Top"]
+polygon = PackedVector2Array(-468, -14, 468, -14, 468, 14, -468, 14)
+color = Color(0.3, 0.31, 0.36, 1)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Top"]
+shape = SubResource("Wall_horizontal")
+
+[node name="Bottom" type="StaticBody2D" parent="Walls"]
+position = Vector2(480, 466)
+collision_layer = 1
+[node name="Visual" type="Polygon2D" parent="Walls/Bottom"]
+polygon = PackedVector2Array(-468, -14, 468, -14, 468, 14, -468, 14)
+color = Color(0.3, 0.31, 0.36, 1)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Bottom"]
+shape = SubResource("Wall_horizontal")
+
+[node name="Left" type="StaticBody2D" parent="Walls"]
+position = Vector2(21, 270)
+collision_layer = 1
+[node name="Visual" type="Polygon2D" parent="Walls/Left"]
+polygon = PackedVector2Array(-14, -258, 14, -258, 14, 258, -14, 258)
+color = Color(0.3, 0.31, 0.36, 1)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Left"]
+shape = SubResource("Wall_vertical")
+
+[node name="Right" type="StaticBody2D" parent="Walls"]
+position = Vector2(939, 270)
+collision_layer = 1
+[node name="Visual" type="Polygon2D" parent="Walls/Right"]
+polygon = PackedVector2Array(-14, -258, 14, -258, 14, 258, -14, 258)
+color = Color(0.3, 0.31, 0.36, 1)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Right"]
+shape = SubResource("Wall_vertical")
+
+[node name="PillarA" type="StaticBody2D" parent="Walls"]
+position = Vector2(286, 270)
+collision_layer = 1
+[node name="Visual" type="Polygon2D" parent="Walls/PillarA"]
+polygon = PackedVector2Array(-46, -36, 46, -36, 46, 36, -46, 36)
+color = Color(0.34, 0.34, 0.4, 1)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/PillarA"]
+shape = SubResource("Pillar_shape")
+
+[node name="PillarB" type="StaticBody2D" parent="Walls"]
+position = Vector2(690, 270)
+collision_layer = 1
+[node name="Visual" type="Polygon2D" parent="Walls/PillarB"]
+polygon = PackedVector2Array(-46, -36, 46, -36, 46, 36, -46, 36)
+color = Color(0.34, 0.34, 0.4, 1)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/PillarB"]
+shape = SubResource("Pillar_shape")
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="ExitDoors" type="Node2D" parent="."]
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(480, 300)
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="StatusPanel" type="PanelContainer" parent="UI"]
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 365.0
+offset_bottom = 126.0
+theme_override_styles/panel = SubResource("Panel_dark")
+
+[node name="HeartsContainer" type="HBoxContainer" parent="UI"]
+offset_left = 30.0
+offset_top = 18.0
+offset_right = 350.0
+offset_bottom = 54.0
+theme_override_constants/separation = 2
+
+[node name="LevelLabel" type="Label" parent="UI"]
+offset_left = 31.0
+offset_top = 70.0
+offset_right = 91.0
+offset_bottom = 102.0
+text = "Lv.1"
+theme_override_colors/font_color = Color(0.88, 0.96, 0.88, 1)
+theme_override_font_sizes/font_size = 18
+
+[node name="ExperienceBar" type="ProgressBar" parent="UI"]
+offset_left = 91.0
+offset_top = 72.0
+offset_right = 348.0
+offset_bottom = 102.0
+max_value = 100.0
+show_percentage = false
+theme_override_styles/background = SubResource("Experience_background")
+theme_override_styles/fill = SubResource("Experience_fill")
+
+[node name="ExperienceLabel" type="Label" parent="UI"]
+offset_left = 91.0
+offset_top = 72.0
+offset_right = 348.0
+offset_bottom = 102.0
+mouse_filter = 2
+text = "0 / 100"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.92, 1, 0.93, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 15
+
+[node name="FloorPanel" type="PanelContainer" parent="UI"]
+offset_left = 558.0
+offset_top = 12.0
+offset_right = 834.0
+offset_bottom = 126.0
+theme_override_styles/panel = SubResource("Panel_dark")
+
+[node name="FloorLabel" type="Label" parent="UI"]
+offset_left = 570.0
+offset_top = 20.0
+offset_right = 822.0
+offset_bottom = 50.0
+text = "迷宫  1 / 3 层"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(1, 0.82, 0.35, 1)
+theme_override_font_sizes/font_size = 20
+
+[node name="WaveLabel" type="Label" parent="UI"]
+offset_left = 570.0
+offset_top = 50.0
+offset_right = 822.0
+offset_bottom = 80.0
+text = "波次 0 / 2    剩余敌人 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.94, 0.96, 1, 1)
+theme_override_font_sizes/font_size = 17
+
+[node name="MaterialLabel" type="Label" parent="UI"]
+offset_left = 570.0
+offset_top = 82.0
+offset_right = 822.0
+offset_bottom = 112.0
+text = "精英素材 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.94, 0.96, 1, 1)
+theme_override_font_sizes/font_size = 16
+
+[node name="BackpackPanel" type="PanelContainer" parent="UI"]
+offset_left = 844.0
+offset_top = 12.0
+offset_right = 944.0
+offset_bottom = 126.0
+theme_override_styles/panel = SubResource("Panel_dark")
+
+[node name="BackpackIcon" type="TextureRect" parent="UI"]
+offset_left = 865.0
+offset_top = 22.0
+offset_right = 923.0
+offset_bottom = 80.0
+texture_filter = 1
+texture = ExtResource("4_backpack")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CoinIcon" type="TextureRect" parent="UI"]
+offset_left = 854.0
+offset_top = 88.0
+offset_right = 880.0
+offset_bottom = 114.0
+texture_filter = 1
+texture = ExtResource("6_coin")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CoinLabel" type="Label" parent="UI"]
+offset_left = 878.0
+offset_top = 88.0
+offset_right = 938.0
+offset_bottom = 114.0
+text = "× 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(1, 0.82, 0.28, 1)
+theme_override_font_sizes/font_size = 15
+
+[node name="HelpPanel" type="PanelContainer" parent="UI"]
+offset_left = 260.0
+offset_top = 462.0
+offset_right = 700.0
+offset_bottom = 520.0
+theme_override_styles/panel = SubResource("Panel_dark")
+
+[node name="Help" type="Label" parent="UI/HelpPanel"]
+text = "  移动：WASD / 方向键     挥剑：J / 空格  \n  此提示将在游戏开始5秒后消失  "
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 16
+
+[node name="MessagePanel" type="PanelContainer" parent="UI"]
+offset_left = 300.0
+offset_top = 190.0
+offset_right = 660.0
+offset_bottom = 310.0
+theme_override_styles/panel = SubResource("Panel_message")
+
+[node name="Message" type="Label" parent="UI/MessagePanel"]
+text = "迷宫试炼开始"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(1, 0.9, 0.55, 1)
+theme_override_font_sizes/font_size = 24
+
+[node name="RestartButton" type="Button" parent="UI"]
+visible = false
+offset_left = 390.0
+offset_top = 330.0
+offset_right = 570.0
+offset_bottom = 386.0
+text = "重新挑战"
+theme_override_font_sizes/font_size = 21
+theme_override_styles/normal = SubResource("Button_style")
